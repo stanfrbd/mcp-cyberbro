@@ -28,7 +28,6 @@
                 "MCP_TRANSPORT": "${MCP_TRANSPORT}",
                 "MCP_HOST": "${MCP_HOST}",
                 "MCP_PORT": "${MCP_PORT}",
-                "MCP_MOUNT_PATH": "${MCP_MOUNT_PATH}",
                 "MCP_SSE_PATH": "${MCP_SSE_PATH}",
                 "MCP_STREAMABLE_HTTP_PATH": "${MCP_STREAMABLE_HTTP_PATH}"
             }

@@ -88,7 +88,6 @@ Supported environment variables:
 - `MCP_TRANSPORT` (`stdio`, `sse`, `streamable-http`)
 - `MCP_HOST`
 - `MCP_PORT`
-- `MCP_MOUNT_PATH`
 - `MCP_SSE_PATH`
 - `MCP_STREAMABLE_HTTP_PATH`
 
@@ -167,7 +166,7 @@ Release-created workflows:
 
 - `analyze_observable`
 - `is_analysis_complete`
-- `get_analysis_results`
+- `get_analysis_results` (pass `output_format="csv"` to get Cyberbro's compact CSV export instead of the full JSON, which uses far fewer tokens on large analyses)
 - `get_engines`
 - `get_web_url`
 
