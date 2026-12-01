@@ -16,6 +16,10 @@ class FakeResponse:
     def json(self):
         return self._payload
 
+    @property
+    def text(self):
+        return self._payload
+
 
 class FakeClient:
     def __init__(self, verify, response):
@@ -33,8 +37,11 @@ class FakeClient:
         self.calls.append(("post", url, json))
         return self.response
 
-    async def get(self, url):
-        self.calls.append(("get", url))
+    async def get(self, url, params=None):
+        if params is None:
+            self.calls.append(("get", url))
+        else:
+            self.calls.append(("get", url, params))
         return self.response
 
 
@@ -76,3 +83,24 @@ async def test_get_json_uses_url_and_returns_json(monkeypatch):
     assert response.raise_called is True
     assert created["client"].verify is True
     assert created["client"].calls == [("get", "https://api.local/results/1")]
+
+
+@pytest.mark.asyncio
+async def test_get_text_passes_params_and_returns_text(monkeypatch):
+    response = FakeResponse("observable;type\n1.1.1.1;IPv4\n")
+    created = {}
+
+    def fake_async_client(*, verify):
+        client = FakeClient(verify=verify, response=response)
+        created["client"] = client
+        return client
+
+    monkeypatch.setattr(http.httpx, "AsyncClient", fake_async_client)
+
+    result = await http.get_text(
+        "https://cb.local/export/1", verify=False, params={"format": "csv"}
+    )
+
+    assert result == "observable;type\n1.1.1.1;IPv4\n"
+    assert response.raise_called is True
+    assert created["client"].calls == [("get", "https://cb.local/export/1", {"format": "csv"})]

@@ -72,6 +72,50 @@ async def test_register_analysis_tools_calls_underlying_http_helpers(monkeypatch
 
 
 @pytest.mark.asyncio
+async def test_get_analysis_results_csv_uses_cyberbro_export(monkeypatch):
+    mcp = FakeMCP()
+    captured = {}
+
+    async def fake_get_text(url, verify, params=None):
+        captured["get_text"] = (url, verify, params)
+        return "observable;type\nexample.com;FQDN\n"
+
+    async def fail_get_json(url, verify):
+        raise AssertionError("JSON endpoint must not be called for CSV output")
+
+    monkeypatch.setattr(analysis_tools, "get_text", fake_get_text)
+    monkeypatch.setattr(analysis_tools, "get_json", fail_get_json)
+
+    analysis_tools.register_analysis_tools(mcp, make_config())
+
+    result = await mcp.registered_tools["get_analysis_results"]("42", output_format="csv")
+
+    assert result == {
+        "format": "csv",
+        "delimiter": ";",
+        "data": "observable;type\nexample.com;FQDN\n",
+    }
+    assert captured["get_text"] == ("https://cb.local/export/42", False, {"format": "csv"})
+
+
+@pytest.mark.asyncio
+async def test_get_analysis_results_csv_reports_errors(monkeypatch):
+    mcp = FakeMCP()
+
+    async def failing_get_text(url, verify, params=None):
+        raise RuntimeError("404 Not Found")
+
+    monkeypatch.setattr(analysis_tools, "get_text", failing_get_text)
+
+    analysis_tools.register_analysis_tools(mcp, make_config())
+
+    result = await mcp.registered_tools["get_analysis_results"]("missing", output_format="csv")
+
+    assert "error" in result
+    assert "get_analysis_results" in result["error"]
+
+
+@pytest.mark.asyncio
 async def test_register_analysis_tools_handles_errors(monkeypatch):
     mcp = FakeMCP()
 
