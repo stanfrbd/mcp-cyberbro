@@ -88,7 +88,6 @@ Supported environment variables:
 - `MCP_TRANSPORT` (`stdio`, `sse`, `streamable-http`)
 - `MCP_HOST`
 - `MCP_PORT`
-- `MCP_MOUNT_PATH`
 - `MCP_SSE_PATH`
 - `MCP_STREAMABLE_HTTP_PATH`
 

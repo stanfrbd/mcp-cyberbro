@@ -15,7 +15,6 @@ def make_args(**overrides):
         "transport": None,
         "host": None,
         "port": None,
-        "mount_path": None,
         "sse_path": None,
         "streamable_http_path": None,
     }
@@ -69,7 +68,6 @@ def test_resolve_config_uses_env_when_args_missing(monkeypatch):
     monkeypatch.setenv("MCP_TRANSPORT", "streamable-http")
     monkeypatch.setenv("MCP_HOST", "0.0.0.0")
     monkeypatch.setenv("MCP_PORT", "8123")
-    monkeypatch.setenv("MCP_MOUNT_PATH", "/mcp")
     monkeypatch.setenv("MCP_SSE_PATH", "/sse")
     monkeypatch.setenv("MCP_STREAMABLE_HTTP_PATH", "/stream")
 
@@ -81,7 +79,6 @@ def test_resolve_config_uses_env_when_args_missing(monkeypatch):
     assert cfg.transport == "streamable-http"
     assert cfg.host == "0.0.0.0"
     assert cfg.port == 8123
-    assert cfg.mount_path == "/mcp"
     assert cfg.sse_path == "/sse"
     assert cfg.streamable_http_path == "/stream"
 

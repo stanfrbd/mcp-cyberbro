@@ -54,12 +54,6 @@
                     "format": "string"
                 },
                 {
-                    "name": "MCP_MOUNT_PATH",
-                    "isRequired": false,
-                    "description": "Mount path for SSE transport",
-                    "format": "string"
-                },
-                {
                     "name": "MCP_SSE_PATH",
                     "isRequired": false,
                     "description": "SSE endpoint path",
